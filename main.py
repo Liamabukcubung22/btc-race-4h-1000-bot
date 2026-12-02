@@ -24,10 +24,11 @@ Structure
 * Quota chaser: the race window is a single 240-bar block and the
   guardrail needs 20 trades in it. Inside each 240-bar block the bot
   counts its own fills; if the pace lags (fewer than 4 fills by bar 60,
-  9 by bar 120, 14 by bar 180) it loosens the entry (dip 6/5/4 bps) and
-  shortens the hold (20/15/12 bars) so the guardrail is met even in a
-  quiet window. On the dev window the pace never lags, so the chaser
-  costs nothing there.
+  9 by bar 120, 14 by bar 180, 17 by bar 210) it loosens the entry
+  (dip 6/5/4/3 bps) and shortens the hold (20/15/12/10 bars) so the
+  guardrail is met even in a quiet window. On the dev window the pace
+  never lags, so the chaser costs nothing there; the last checkpoint
+  exists for a race window quieter than any dev block.
 * Safety: a slice is only sold while it is still worth at least $105,
   so a sell can never be rejected for below-min-notional; with a 15 bps
   stop the slice is sold long before its value could approach $100.
@@ -70,7 +71,8 @@ MIN_SELL_VALUE = 105_000_000  # never sell a slice worth under $105
 MAX_SLIPPAGE_BPS = 100
 BLOCK_BARS = 240             # race window length; quota is per block
 # (offset, min fills) pace checkpoints inside each block.
-QUOTA = ((60, 4, 6, 20, 2), (120, 9, 5, 15, 1), (180, 14, 4, 12, 1))
+QUOTA = ((60, 4, 6, 20, 2), (120, 9, 5, 15, 1), (180, 14, 4, 12, 1),
+         (210, 17, 3, 10, 1))
 
 
 class Bot:
